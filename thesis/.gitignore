@@ -1,0 +1,17 @@
+# Pliki pomocnicze LaTeX-a
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.lol
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.log
+/main.pdf

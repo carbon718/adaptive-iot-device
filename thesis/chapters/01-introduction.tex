@@ -1,0 +1,26 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Motivation}
+\TODO{Why IoT devices benefit from multiple radio interfaces: the trade-off between
+range, throughput, latency and energy consumption. Briefly introduce LPWAN (LoRa)
+and cellular IoT (LTE-M)~\cite{raza2017lpwan,mekki2019lpwan}.}
+
+\section{Goal and scope}
+\label{sec:goal}
+The goal of this thesis is to design and build an IoT device equipped with two
+communication interfaces -- LoRa and LTE-M -- and to develop an algorithm that
+adaptively selects the link used to transmit data.
+
+The scope of the work includes:
+\begin{itemize}
+  \item a review of LoRa and LTE-M in terms of range, regulatory constraints and energy,
+  \item design and assembly of the hardware (NUCLEO-L476RG, Wio-SX1262, SIM7080G),
+  \item implementation of the device firmware, the LoRa receiver (Peer B) and a UDP server,
+  \item energy consumption measurements of both interfaces,
+  \item design and evaluation of the adaptive link selection algorithm.
+\end{itemize}
+
+\section{Thesis outline}
+\TODO{One sentence per chapter -- write this last.}
+Chapter~\ref{ch:background} \ldots{} Chapter~\ref{ch:design} \ldots{}

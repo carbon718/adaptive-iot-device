@@ -1,0 +1,66 @@
+% ============================================================================
+% Projekt dyplomowy (praca inżynierska) -- AGH, WIEiT
+% Kompilacja: latexmk (pdfLaTeX + biber) -- patrz README.md
+% ============================================================================
+\documentclass[language=en, degree=inz]{aghthesis}
+% Warianty:
+%   \documentclass[language=en, degree=inz, print]{aghthesis}  % druk dwustronny
+%   \documentclass[language=en, degree=inz, final]{aghthesis}  % błąd przy każdym \TODO
+
+% --- Dodatkowe pakiety -------------------------------------------------------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+% Jednostki niestandardowe dla siunitx
+\DeclareSIUnit\dBm{dBm}
+\DeclareSIUnit\mAh{mAh}
+
+% Interlinia (domyślnie 1.25) -- odkomentuj, jeśli wymagane jest 1,5:
+% \setstretch{1.5}
+
+% --- Metadane (strona tytułowa) ----------------------------------------------
+\titlePL{Projekt i implementacja wielointerfejsowego urządzenia IoT
+         z~adaptacyjnym wyborem technologii komunikacji}
+\titleEN{Design and implementation of a multi-interface IoT device
+         with adaptive selection of communication technology}
+\author{Imię Nazwisko}                      % imiona i nazwisko dyplomanta
+\degreeprogramme{Teleinformatyka}            % nazwa kierunku (po polsku, jak w USOS)
+\supervisor{dr inż. Imię Nazwisko}          % stopień/tytuł, imiona i nazwisko
+\institute{Instytut Telekomunikacji i Cyberbezpieczeństwa}
+\thesisyear{2027}
+
+\addbibresource{bibliografia.bib}
+
+% Szybka kompilacja pojedynczych rozdziałów:
+% \includeonly{chapters/03-design}
+
+% ============================================================================
+\begin{document}
+
+\maketitle
+
+% \input{front/acknowledgements}   % opcjonalne
+\input{front/abstract}            % Abstract + Streszczenie
+
+\tableofcontents
+\input{front/abbreviations}
+
+\include{chapters/01-introduction}
+\include{chapters/02-background}
+\include{chapters/03-design}
+\include{chapters/04-implementation}
+\include{chapters/05-evaluation}
+\include{chapters/06-conclusions}
+
+\printbibliography[heading=bibintoc]
+
+\listoffigures
+\listoftables
+% \lstlistoflistings   % spis listingów (lstlistoflistings nie trafia do spisu treści)
+
+\appendix
+\include{appendices/a-repository}
+\include{appendices/z-examples}    % ściąga z elementami LaTeX-a -- USUŃ przed oddaniem
+
+\end{document}

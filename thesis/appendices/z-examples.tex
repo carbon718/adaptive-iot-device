@@ -1,0 +1,90 @@
+% ============================================================================
+% CHEAT SHEET -- examples of typical elements. Remove from main.tex before submission.
+% ============================================================================
+\chapter{Examples of thesis elements (remove)}
+\label{app:examples}
+
+\section{Typography}
+Quotes: \enquote{quoted text}. En dash for ranges: pages 10--20. Em dash for
+breaks---like this. Non-breaking space before references and citations:
+\verb|Figure~\ref{...}|, \verb|in~\cite{...}|.
+Numbers and units: \qty{3.3}{\volt}, \qty{-120}{\dBm}, \qty{12.5}{\milli\ampere},
+\qty{2500}{\mAh}, \num{1234567.89}, range \qtyrange{863}{870}{\mega\hertz}.
+
+\section{References and citations}
+Figure~\ref{fig:architecture}, Table~\ref{tab:comparison}, Equation~\eqref{eq:tsym},
+Listing~\ref{lst:select}, Section~\ref{sec:algorithm}. Citations: a single
+source~\cite{raza2017lpwan}, several sources~\cite{raza2017lpwan,mekki2019lpwan,etsi300220},
+a web page~\cite{sim7080g}.
+
+\section{Figure (TikZ)}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=12mm and 22mm,
+      box/.style={draw, rounded corners, minimum width=28mm, minimum height=10mm, align=center},
+      >=Stealth]
+    \node[box] (dev) {Device\\(Peer A)};
+    \node[box, right=of dev, yshift=9mm] (peerb) {LoRa receiver\\(Peer B)};
+    \node[box, right=of dev, yshift=-9mm] (srv) {UDP server};
+    \draw[->] (dev) -- node[above, sloped, font=\small] {LoRa} (peerb);
+    \draw[->] (dev) -- node[below, sloped, font=\small] {LTE-M} (srv);
+  \end{tikzpicture}
+  \caption{System architecture (example)}
+  \label{fig:architecture}
+\end{figure}
+
+Images from files: \verb|\includegraphics[width=0.8\textwidth]{name}| -- put the
+files in \texttt{figures/} (prefer PDF for plots and diagrams, PNG for screenshots).
+
+\section{Plot (pgfplots)}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=0.8\textwidth, height=55mm,
+        xlabel={Payload size [B]}, ylabel={Energy per frame [mJ]},
+        legend pos=north west, grid=major, grid style={black!15}]
+      \addplot+[mark=*] coordinates {(10,12.1) (50,18.4) (100,26.0) (200,41.5) (242,48.2)};
+      \addplot+[mark=square*] coordinates {(10,95.3) (50,96.1) (100,97.0) (200,99.2) (242,100.1)};
+      \legend{LoRa, LTE-M}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Energy required to transmit a frame (dummy data)}
+  \label{fig:energy}
+\end{figure}
+
+\section{Table}
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of technologies (dummy values)}
+  \label{tab:comparison}
+  \begin{tabular}{@{}lS[table-format=4.0]S[table-format=3.1]@{}}
+    \toprule
+    {Technology} & {Max. payload [B]} & {Energy [mJ]} \\
+    \midrule
+    LoRa (SF9)  & 242  & 41.5 \\
+    LTE-M       & 1447 & 99.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Equation}
+LoRa symbol duration:
+\begin{equation}
+  T_\mathrm{sym} = \frac{2^{\mathit{SF}}}{\mathit{BW}},
+  \label{eq:tsym}
+\end{equation}
+where $\mathit{SF}$ is the spreading factor and $\mathit{BW}$ is the bandwidth.
+
+\section{Listing}
+\begin{lstlisting}[language=C++, caption={Link selection (excerpt)}, label={lst:select}]
+// LoRa is preferred, LTE-M is the fallback
+Link chooseLink(const Frame& f) {
+    if (loraAvailable(f) && loraGood() && f.maxDelayMs >= loraMaxDelivery(f))
+        return Link::LoRa;
+    if (lteAvailable())
+        return Link::LteM;
+    return Link::LoRa;   // last resort
+}
+\end{lstlisting}
